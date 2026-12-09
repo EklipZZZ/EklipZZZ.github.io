@@ -11,6 +11,36 @@ layout: null
   <link rel="stylesheet" href="{{ '/assets/css/homepage.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/homepage-space.css' | relative_url }}">
   <style>.art-coord{position:absolute;right:4%;bottom:10%;font-size:.62rem;letter-spacing:.18em;color:rgba(230,226,255,.65)}</style>
+<style>
+/* Editorial redesign */
+:root{--ink:#202a29;--muted:#697572;--green:#285b53;--paper:#f5f4ee;--line:#d5dad3}
+body{background:var(--paper);color:var(--ink)}#space-background{display:none}
+.topbar{max-width:1360px;height:80px;border-bottom:1px solid var(--line)}
+.brand-mark,.brand-dot,.period,.section-head h2 span{color:#4b7f70}
+.topbar nav{color:#54615e}.nav-github{background:transparent;border-color:#aab8ae;color:var(--ink);backdrop-filter:none}
+.hero{max-width:1360px;min-height:calc(100vh - 80px);padding-top:55px;padding-bottom:70px;gap:8vw}
+.eyebrow,.kicker{color:#568171}.pulse{background:#568171;box-shadow:none}
+.hero h1{font-size:clamp(54px,7vw,100px);font-weight:700;letter-spacing:-.055em}.hero h1 em{color:#285b53}
+.lead{color:#283b37;font-weight:500}.bio,.section-head>p{color:#687771}.primary{background:#244f48;box-shadow:none}.primary:hover{background:#367364}.plain-link span{color:#477c6b}
+.hero-art{background:#e3e9e2;border:1px solid #becdc3;border-radius:4px;box-shadow:none;backdrop-filter:none;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease;transform-style:preserve-3d}
+.art-grid{background-image:linear-gradient(#456d5817 1px,transparent 1px),linear-gradient(90deg,#456d5817 1px,transparent 1px)}
+.planet{background:radial-gradient(circle at 30% 25%,#c9d9be,#7fa795 42%,#305f56 80%,#193c37);color:#eaf1e4;box-shadow:inset -18px -20px 35px #163a3444,0 20px 40px #355e4533}
+.orbit{border-color:#5e8b7799;animation:orbit-turn 32s linear infinite}.orbit-two{border-color:#78968a80;animation:orbit-turn-reverse 41s linear infinite}.satellite{background:#527d68;border-color:#e3e9e2;box-shadow:none}.art-label,.art-coord{color:#526f61!important}
+.intro-strip{background:#e9ede6;border-color:#d6e0d5;backdrop-filter:none}.strip-inner>div{border-color:#ced8ce}.strip-inner small,.strip-inner span{color:#718379}
+.research-panel,.learning-card,.project-card{background:#fafbf7;border:1px solid #d6ded5;border-radius:3px;box-shadow:none;backdrop-filter:none}
+.research-number,.card-top,.card-bottom,.list-heading{color:#72867e}.tag-row span,.project-tags span{background:#edf1eb;color:#577468;border:0;border-radius:2px}.research-panel p,.project-info p,.learning-card p{color:#687973}.research-panel a,.project-info strong{color:#35695b}
+.research-visual{border-radius:1px;background:#284d46;color:#edf2e8}.research-visual b{color:#b4d2b1}
+.notes-section{background:#203e39;border-color:#314e47;backdrop-filter:none}.light-head>p{color:#becdc0}.light-head .kicker{color:#b5cbbb}
+.graph-window{background:#1b342f;border-color:#59716a;border-radius:3px;box-shadow:none}.graph-bar,.graph-foot{border-color:#49635b;color:#b1c2b9}.graph-body{background:transparent}.graph-tooltip{background:#e5eee2;color:#203e39;border:0;box-shadow:none}.list-heading a,.all-notes{color:#e4eee2}.note-item{border-color:#597169}.note-item span{color:#acc0b2}.note-item b{color:#d0e4d1}
+.learning-card.featured{background:#e5eee4;border-color:#c3d6c6}.learning-card:hover,.project-card:hover{transform:translateY(-5px);box-shadow:0 12px 30px #254d3914}.learning-card h3 i,.status{color:#638a72}
+.project-graphic{background:#d9e8d9}.project-graphic:before,.project-graphic:after{border-color:#9bbba5}.document-shape{background:#f8faf2;box-shadow:12px 18px 40px #436e4b32}.document-shape span{background:#bed3b4}.document-shape b{color:#86a87c}.graphic-caption{color:#658275}
+.experience-list>div{border-color:#d6ded5}.experience-list span,.experience-list p{color:#73867a}footer{background:#e9eee7;border-color:#d5dfd4;backdrop-filter:none}.footer-inner p,.footer-inner small,.footer-links{color:#6e8276}
+@keyframes orbit-turn{from{transform:translate(-50%,-50%) rotate(-35deg)}to{transform:translate(-50%,-50%) rotate(325deg)}}
+@keyframes orbit-turn-reverse{from{transform:translate(-50%,-50%) rotate(27deg)}to{transform:translate(-50%,-50%) rotate(-333deg)}}
+@media (prefers-reduced-motion:no-preference){.reveal-ready .section-head,.reveal-ready .research-panel,.reveal-ready .graph-layout,.reveal-ready .learning-card,.reveal-ready .project-card{opacity:0;translate:0 20px;transition:opacity .7s ease,translate .7s ease}.reveal-ready .is-visible{opacity:1;translate:0 0}}
+@media(max-width:800px){.hero{min-height:0;gap:32px}.hero h1{font-size:clamp(52px,12vw,76px)}}
+@media(prefers-reduced-motion:reduce){.orbit,.orbit-two{animation:none}}
+</style>
 </head>
 <body>
 <canvas id="space-background" aria-hidden="true"></canvas>
@@ -25,7 +55,21 @@ layout: null
 </main><footer><div class="wrap footer-inner"><div><a class="brand" href="#top"><span class="brand-mark">✳</span> EklipZ<span class="brand-dot">.</span></a><p>Curious, always learning.</p></div><div class="footer-links"><a href="{{ '/lun-wen-bi-ji/' | relative_url }}">论文笔记</a><a href="{{ '/dai-ma-bi-ji/' | relative_url }}">代码笔记</a><a href="{{ '/sui-xiang/' | relative_url }}">随想</a><a href="{{ '/zuo-pin-zhan-shi/' | relative_url }}">作品</a><a href="https://github.com/EklipZZZ">GitHub ↗</a></div><small>© {{ site.time | date: '%Y' }} EklipZ</small></div></footer>
 <script id="paper-data" type="application/json">[{% for post in paper_posts %}{"title":{{ post.title | jsonify }},"url":{{ post.url | relative_url | jsonify }},"tags":{{ post.tags | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
 <script id="paper-relations" type="application/json">{{ site.data.paper_graph | jsonify }}</script>
-<script src="{{ '/assets/js/homepage-space.js' | relative_url }}" defer></script>
+<script>
+(() => {
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const art=document.querySelector('.hero-art');
+ if(art && !reduce.matches && matchMedia('(hover:hover)').matches){
+  art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;art.style.setProperty('--rx',(-y*8)+'deg');art.style.setProperty('--ry',(x*10)+'deg');art.style.setProperty('--px',(x*15)+'px');art.style.setProperty('--py',(y*15)+'px')});
+  art.addEventListener('pointerleave',()=>['--rx','--ry','--px','--py'].forEach(p=>art.style.removeProperty(p)));
+ }
+ if(!reduce.matches && 'IntersectionObserver' in window){
+  const targets=document.querySelectorAll('.section-head,.research-panel,.graph-layout,.learning-card,.project-card');
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.08});
+  targets.forEach(el=>observer.observe(el));document.documentElement.classList.add('reveal-ready');
+ }
+})();
+</script>
 <script src="{{ '/assets/js/homepage-graph.js' | relative_url }}?v=2" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"912463da81944d42a1879d29f337e736"}'></script>
